@@ -1,0 +1,32 @@
+[
+  {
+    "english_term": "Machine Learning",
+    "tamil_hint": "இயந்திரக் கற்றல்",
+    "description": "A branch of AI where systems learn patterns from data.",
+    "domain": "technology"
+  },
+  {
+    "english_term": "Health Insurance",
+    "tamil_hint": "சுகாதார காப்பீடு",
+    "description": "Insurance that covers medical and surgical expenses.",
+    "domain": "finance"
+  },
+  {
+    "english_term": "Interest Rate",
+    "tamil_hint": "வட்டி விகிதம்",
+    "description": "Percentage charged on borrowed money over time.",
+    "domain": "finance"
+  },
+  {
+    "english_term": "Green Energy",
+    "tamil_hint": "பசுமை ஆற்றல்",
+    "description": "Energy from renewable and environmentally friendly sources.",
+    "domain": "environment"
+  },
+  {
+    "english_term": "Crop Yield",
+    "tamil_hint": "பயிர் விளைச்சல்",
+    "description": "The amount of agricultural production harvested per unit area.",
+    "domain": "agriculture"
+  }
+]

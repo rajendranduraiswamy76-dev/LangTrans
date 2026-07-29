@@ -1,0 +1,87 @@
+# SETUP GUIDE - English to Tamil Language Translator
+
+Follow these steps from your side to run and deploy the project.
+
+## 1. Prerequisites
+
+- Python 3.10+ installed
+- Git installed and logged in
+- Internet access for first-time Hugging Face model download
+
+## 2. Open Project
+
+- Open folder: LangTrans
+
+## 3. Create Virtual Environment
+
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+## 4. Install Dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+## 5. Optional Environment Settings
+
+Copy .env.example to .env and adjust values if required:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Variables:
+- TRANSLATION_MODEL
+- EMBEDDING_MODEL
+- TOP_K
+- MAX_INPUT_CHARS
+
+## 6. Run the App
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Open: http://127.0.0.1:8000
+
+## 7. Run Tests
+
+```powershell
+pytest -q
+```
+
+## 8. Push to GitHub
+
+Repository URL:
+https://github.com/rajendranduraiswamy76-dev/LangTrans.git
+
+Commands:
+
+```powershell
+git init
+git branch -M main
+git remote add origin https://github.com/rajendranduraiswamy76-dev/LangTrans.git
+git add .
+git commit -m "Initial implementation: English to Tamil translator with Hugging Face + FAISS RAG"
+git push -u origin main
+```
+
+If authentication fails:
+- Sign in to GitHub in VS Code
+- Or use a Personal Access Token when prompted
+- Re-run git push -u origin main
+
+## 9. Troubleshooting
+
+- If torch install fails, ensure Python version is supported and retry pip install.
+- If model download is slow, run once and wait for cache completion.
+- If port 8000 is busy:
+
+```powershell
+uvicorn app.main:app --reload --port 8001
+```

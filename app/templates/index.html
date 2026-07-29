@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-accent"></div>
+    <main class="container">
+      <section class="card">
+        <h1>{{ app_name }}</h1>
+        <p class="subtitle">RAG-assisted translation with Hugging Face and vector retrieval</p>
+        <label for="inputText">English Text</label>
+        <textarea id="inputText" placeholder="Type English sentence..."></textarea>
+        <button id="translateBtn">Translate to Tamil</button>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="card output-card">
+        <h2>Tamil Translation</h2>
+        <div id="translationOutput" class="output"></div>
+        <h3>Retrieved Context</h3>
+        <ul id="contextList"></ul>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

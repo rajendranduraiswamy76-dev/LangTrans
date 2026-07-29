@@ -1,0 +1,133 @@
+:root {
+  --red-strong: #b20000;
+  --red-soft: #f7caca;
+  --red-faint: #fff2f2;
+  --white: #ffffff;
+  --text: #1e1e1e;
+  --border: #e6b5b5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #ffffff 0%, var(--red-faint) 100%);
+  min-height: 100vh;
+}
+
+.bg-accent {
+  position: fixed;
+  width: 45vw;
+  height: 45vw;
+  max-width: 460px;
+  max-height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(178, 0, 0, 0.2) 0%, rgba(178, 0, 0, 0) 70%);
+  top: -120px;
+  right: -120px;
+  pointer-events: none;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem;
+  box-shadow: 0 10px 30px rgba(178, 0, 0, 0.08);
+  animation: rise 0.4s ease-out;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  color: var(--red-strong);
+}
+
+.subtitle {
+  margin-top: -0.4rem;
+  margin-bottom: 1rem;
+  color: #7b1f1f;
+}
+
+label {
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+  margin-top: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  resize: vertical;
+  font-size: 1rem;
+}
+
+button {
+  margin-top: 0.8rem;
+  background: var(--red-strong);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #8d0000;
+}
+
+.status {
+  min-height: 1.5rem;
+  color: #7b1f1f;
+}
+
+.output {
+  min-height: 100px;
+  background: #fffdfd;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 0.8rem;
+  line-height: 1.5;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
