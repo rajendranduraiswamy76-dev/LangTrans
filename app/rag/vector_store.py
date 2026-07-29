@@ -8,6 +8,42 @@ import numpy as np
 from app.rag.knowledge_base import KnowledgeChunk
 
 
+STOP_WORDS = {
+    "a",
+    "an",
+    "and",
+    "are",
+    "as",
+    "at",
+    "be",
+    "by",
+    "for",
+    "from",
+    "how",
+    "i",
+    "in",
+    "is",
+    "it",
+    "of",
+    "on",
+    "or",
+    "that",
+    "the",
+    "this",
+    "to",
+    "was",
+    "we",
+    "what",
+    "when",
+    "where",
+    "who",
+    "why",
+    "with",
+    "you",
+    "your",
+}
+
+
 class Embedder(Protocol):
     def encode(self, texts: list[str]) -> np.ndarray: ...
 
@@ -37,6 +73,7 @@ class VectorStore:
         query_vector = self._embedder.encode([query]).astype("float32")
         faiss.normalize_L2(query_vector)
         scores, ids = self._index.search(query_vector, top_k)
+        query_tokens = self._tokenize(query)
 
         output: list[SearchResult] = []
         for idx, score in zip(ids[0], scores[0], strict=False):
@@ -45,7 +82,20 @@ class VectorStore:
             normalized_score = float(score)
             if normalized_score < min_score:
                 continue
-            output.append(SearchResult(chunk=self._chunks[idx], score=normalized_score))
+
+            chunk = self._chunks[idx]
+            chunk_tokens = self._tokenize(chunk.search_text)
+            overlap_ratio = 0.0
+            if query_tokens:
+                overlap = len(query_tokens.intersection(chunk_tokens))
+                overlap_ratio = overlap / len(query_tokens)
+                if overlap == 0 and normalized_score < 0.55:
+                    continue
+
+            final_score = (0.75 * normalized_score) + (0.25 * overlap_ratio)
+            output.append(SearchResult(chunk=chunk, score=final_score))
+
+        output.sort(key=lambda item: item.score, reverse=True)
         return output
 
     def keyword_fallback_search(self, query: str, top_k: int) -> list[SearchResult]:
@@ -69,4 +119,5 @@ class VectorStore:
 
     @staticmethod
     def _tokenize(text: str) -> set[str]:
-        return set(re.findall(r"[a-zA-Z]{3,}", text.lower()))
+        tokens = set(re.findall(r"[a-zA-Z]{3,}", text.lower()))
+        return {token for token in tokens if token not in STOP_WORDS}

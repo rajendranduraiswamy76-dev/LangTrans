@@ -1,32 +1,158 @@
 [
   {
-    "english_term": "Machine Learning",
-    "tamil_hint": "இயந்திரக் கற்றல்",
-    "description": "A branch of AI where systems learn patterns from data.",
-    "domain": "technology"
+    "english_term": "How are you",
+    "tamil_hint": "நீங்கள் எப்படி இருக்கிறீர்கள்",
+    "description": "A common greeting used to ask about someone's wellbeing.",
+    "domain": "daily-conversation"
+  },
+  {
+    "english_term": "Good morning",
+    "tamil_hint": "காலை வணக்கம்",
+    "description": "A polite greeting used in the morning.",
+    "domain": "daily-conversation"
+  },
+  {
+    "english_term": "Good evening",
+    "tamil_hint": "மாலை வணக்கம்",
+    "description": "A greeting used in the evening.",
+    "domain": "daily-conversation"
+  },
+  {
+    "english_term": "Thank you",
+    "tamil_hint": "நன்றி",
+    "description": "Expression of gratitude.",
+    "domain": "daily-conversation"
+  },
+  {
+    "english_term": "Please help me",
+    "tamil_hint": "தயவு செய்து எனக்கு உதவுங்கள்",
+    "description": "A request asking someone for help.",
+    "domain": "daily-conversation"
+  },
+  {
+    "english_term": "Where is the bus stop",
+    "tamil_hint": "பஸ் நிறுத்தம் எங்கு உள்ளது",
+    "description": "Travel-related question used to find a bus stop.",
+    "domain": "travel"
+  },
+  {
+    "english_term": "Train ticket",
+    "tamil_hint": "ரயில் சீட்டு",
+    "description": "A ticket for train travel.",
+    "domain": "travel"
+  },
+  {
+    "english_term": "Hospital",
+    "tamil_hint": "மருத்துவமனை",
+    "description": "A place where medical treatment is provided.",
+    "domain": "health"
+  },
+  {
+    "english_term": "Fever",
+    "tamil_hint": "காய்ச்சல்",
+    "description": "A common illness symptom with increased body temperature.",
+    "domain": "health"
+  },
+  {
+    "english_term": "Medicine",
+    "tamil_hint": "மருந்து",
+    "description": "Substance used to treat illness.",
+    "domain": "health"
   },
   {
     "english_term": "Health Insurance",
     "tamil_hint": "சுகாதார காப்பீடு",
-    "description": "Insurance that covers medical and surgical expenses.",
+    "description": "Insurance coverage for medical expenses.",
+    "domain": "finance"
+  },
+  {
+    "english_term": "Bank account",
+    "tamil_hint": "வங்கி கணக்கு",
+    "description": "An account maintained in a bank for deposits and withdrawals.",
     "domain": "finance"
   },
   {
     "english_term": "Interest Rate",
     "tamil_hint": "வட்டி விகிதம்",
-    "description": "Percentage charged on borrowed money over time.",
+    "description": "Percentage paid or charged for borrowed or deposited money.",
     "domain": "finance"
+  },
+  {
+    "english_term": "Loan",
+    "tamil_hint": "கடன்",
+    "description": "Money borrowed that must be repaid with terms.",
+    "domain": "finance"
+  },
+  {
+    "english_term": "School",
+    "tamil_hint": "பள்ளி",
+    "description": "Place where students receive education.",
+    "domain": "education"
+  },
+  {
+    "english_term": "Exam",
+    "tamil_hint": "தேர்வு",
+    "description": "A formal test of knowledge.",
+    "domain": "education"
+  },
+  {
+    "english_term": "Homework",
+    "tamil_hint": "வீட்டுப்பாடம்",
+    "description": "Assignments to be completed outside class.",
+    "domain": "education"
+  },
+  {
+    "english_term": "Machine Learning",
+    "tamil_hint": "இயந்திரக் கற்றல்",
+    "description": "A branch of artificial intelligence where systems learn from data.",
+    "domain": "technology"
+  },
+  {
+    "english_term": "Artificial Intelligence",
+    "tamil_hint": "செயற்கை நுண்ணறிவு",
+    "description": "Technology that enables machines to perform intelligent tasks.",
+    "domain": "technology"
+  },
+  {
+    "english_term": "Software update",
+    "tamil_hint": "மென்பொருள் புதுப்பிப்பு",
+    "description": "A new release that improves or fixes software.",
+    "domain": "technology"
   },
   {
     "english_term": "Green Energy",
     "tamil_hint": "பசுமை ஆற்றல்",
-    "description": "Energy from renewable and environmentally friendly sources.",
+    "description": "Energy from renewable resources like wind and solar.",
+    "domain": "environment"
+  },
+  {
+    "english_term": "Pollution",
+    "tamil_hint": "மாசு",
+    "description": "Contamination of the environment by harmful substances.",
+    "domain": "environment"
+  },
+  {
+    "english_term": "Climate change",
+    "tamil_hint": "காலநிலை மாற்றம்",
+    "description": "Long-term changes in temperature and weather patterns.",
     "domain": "environment"
   },
   {
     "english_term": "Crop Yield",
     "tamil_hint": "பயிர் விளைச்சல்",
-    "description": "The amount of agricultural production harvested per unit area.",
+    "description": "Amount of crop produced in a field.",
+    "domain": "agriculture"
+  },
+  {
+    "english_term": "Irrigation",
+    "tamil_hint": "நீர்ப்பாசனம்",
+    "description": "Supplying water to land for farming.",
+    "domain": "agriculture"
+  },
+  {
+    "english_term": "Fertilizer",
+    "tamil_hint": "உரம்",
+    "description": "Material added to soil to improve plant growth.",
     "domain": "agriculture"
   }
 ]
