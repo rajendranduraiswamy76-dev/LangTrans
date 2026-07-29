@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     app_name: str = "English to Tamil Language Translator"
     translation_model: str = Field(
-        default="Helsinki-NLP/opus-mt-en-ta", alias="TRANSLATION_MODEL"
+        default="facebook/nllb-200-distilled-600M", alias="TRANSLATION_MODEL"
     )
     embedding_model: str = Field(
         default="sentence-transformers/all-MiniLM-L6-v2", alias="EMBEDDING_MODEL"

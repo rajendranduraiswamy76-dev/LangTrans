@@ -41,10 +41,14 @@ Variables:
 - TOP_K
 - MAX_INPUT_CHARS
 
+Recommended default values:
+- TRANSLATION_MODEL=facebook/nllb-200-distilled-600M
+- EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+
 ## 6. Run the App
 
 ```powershell
-uvicorn app.main:app --reload
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
 Open: http://127.0.0.1:8000
@@ -80,8 +84,9 @@ If authentication fails:
 
 - If torch install fails, ensure Python version is supported and retry pip install.
 - If model download is slow, run once and wait for cache completion.
+- If you get "model identifier not found" for `Helsinki-NLP/opus-mt-en-ta`, update your `.env` to `TRANSLATION_MODEL=facebook/nllb-200-distilled-600M` and reinstall dependencies with `pip install -r requirements.txt`.
 - If port 8000 is busy:
 
 ```powershell
-uvicorn app.main:app --reload --port 8001
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8001
 ```
