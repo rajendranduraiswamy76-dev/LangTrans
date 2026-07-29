@@ -39,11 +39,13 @@ Variables:
 - TRANSLATION_MODEL
 - EMBEDDING_MODEL
 - TOP_K
+- MIN_CONTEXT_SCORE
 - MAX_INPUT_CHARS
 
 Recommended default values:
 - TRANSLATION_MODEL=facebook/nllb-200-distilled-600M
 - EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+- MIN_CONTEXT_SCORE=0.3
 
 ## 6. Run the App
 

@@ -45,6 +45,7 @@ def create_app() -> FastAPI:
         translated, contexts = pipeline.translate_with_context(
             text=payload.text,
             top_k=settings.top_k,
+            min_context_score=settings.min_context_score,
         )
         return TranslateResponse(
             input_text=payload.text,

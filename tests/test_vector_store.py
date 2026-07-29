@@ -31,3 +31,28 @@ def test_vector_retrieval_relevance():
 
     assert len(result) == 1
     assert result[0].chunk.english_term == "Machine Learning"
+
+
+def test_vector_retrieval_threshold_filters_irrelevant_results():
+    chunks = [
+        KnowledgeChunk("Machine Learning", "இயந்திரக் கற்றல்", "AI models", "technology"),
+        KnowledgeChunk("Health Insurance", "சுகாதார காப்பீடு", "Medical coverage", "finance"),
+    ]
+
+    store = VectorStore(embedder=KeywordEmbedder(), chunks=chunks)
+    result = store.search("completely unknown topic", top_k=2, min_score=0.1)
+
+    assert result == []
+
+
+def test_keyword_fallback_returns_relevant_context():
+    chunks = [
+        KnowledgeChunk("Machine Learning", "இயந்திரக் கற்றல்", "AI models", "technology"),
+        KnowledgeChunk("Health Insurance", "சுகாதார காப்பீடு", "Medical coverage", "finance"),
+    ]
+
+    store = VectorStore(embedder=KeywordEmbedder(), chunks=chunks)
+    result = store.keyword_fallback_search("I need health insurance support", top_k=2)
+
+    assert len(result) >= 1
+    assert result[0].chunk.english_term == "Health Insurance"

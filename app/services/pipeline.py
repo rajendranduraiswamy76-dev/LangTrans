@@ -11,11 +11,22 @@ class TranslationPipeline:
     vector_store: VectorStore
     translator: HuggingFaceTranslator
 
-    def translate_with_context(self, text: str, top_k: int) -> tuple[str, list[RetrievedContext]]:
-        retrieved = self.vector_store.search(text, top_k=top_k)
+    def translate_with_context(
+        self,
+        text: str,
+        top_k: int,
+        min_context_score: float,
+    ) -> tuple[str, list[RetrievedContext]]:
+        retrieved = self.vector_store.search(
+            text,
+            top_k=top_k,
+            min_score=min_context_score,
+        )
+        if not retrieved:
+            retrieved = self.vector_store.keyword_fallback_search(text, top_k=top_k)
+
         context_rows = [self._to_context_row(item) for item in retrieved]
-        context_prefix = self._build_context_prefix(retrieved)
-        translated = self.translator.translate(f"{context_prefix}\nSentence: {text}")
+        translated = self.translator.translate(text)
         return translated, context_rows
 
     @staticmethod
@@ -26,18 +37,6 @@ class TranslationPipeline:
             domain=result.chunk.domain,
             score=round(result.score, 4),
         )
-
-    @staticmethod
-    def _build_context_prefix(retrieved: list[SearchResult]) -> str:
-        if not retrieved:
-            return "Context: None"
-
-        rows = [
-            f"{item.chunk.english_term} -> {item.chunk.tamil_hint} ({item.chunk.domain})"
-            for item in retrieved
-        ]
-        return "Context: " + "; ".join(rows)
-
 
 def build_pipeline(
     knowledge_base_path: str,

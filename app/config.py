@@ -12,6 +12,7 @@ class Settings(BaseSettings):
         default="sentence-transformers/all-MiniLM-L6-v2", alias="EMBEDDING_MODEL"
     )
     top_k: int = Field(default=3, alias="TOP_K")
+    min_context_score: float = Field(default=0.3, alias="MIN_CONTEXT_SCORE")
     max_input_chars: int = Field(default=500, alias="MAX_INPUT_CHARS")
 
     model_config = {

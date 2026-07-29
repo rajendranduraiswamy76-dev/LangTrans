@@ -5,7 +5,7 @@ import app.main as app_main
 
 
 class DummyPipeline:
-    def translate_with_context(self, text: str, top_k: int):
+    def translate_with_context(self, text: str, top_k: int, min_context_score: float):
         return "வணக்கம்", [
             {
                 "english_term": "Machine Learning",
